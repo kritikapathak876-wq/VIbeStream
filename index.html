@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeStream | Video & Music</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css)">
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-bars"></i>
+            <div class="logo-container" onclick="showView('video')">
+                <i class="fas fa-play-circle logo-icon"></i>
+                <span class="logo-text">VibeStream</span>
+            </div>
+        </div>
+        
+        <div class="nav-middle">
+            <div class="mode-pill" onclick="toggleMode()">
+                <div class="mode-slider"></div>
+                <div class="mode-btn video-btn"><i class="fas fa-video"></i> Video</div>
+                <div class="mode-btn music-btn"><i class="fas fa-music"></i> Music</div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Search for videos or music...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <i class="fas fa-bell"></i>
+            <div class="user-profile" onclick="showView('profile')" title="Open Profile">A</div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        
+        <!-- VIDEO VIEW -->
+        <div id="video-view">
+            <div class="list-container" id="video-grid"></div>
+        </div>
+
+        <!-- MUSIC VIEW -->
+        <div id="music-view">
+            <h2 class="music-header">Trending International Hits</h2>
+            <div class="song-list" id="song-list"></div>
+        </div>
+
+        <!-- TECHY PROFILE VIEW -->
+        <div id="profile-view">
+            <canvas id="techCanvas"></canvas>
+            <div class="profile-card">
+                <img src="[https://ui-avatars.com/api/?name=Alex+User&background=random&size=150](https://ui-avatars.com/api/?name=Alex+User&background=random&size=150)" class="profile-avatar">
+                <h2>Alex User</h2>
+                <p>Premium Member • VibeStreamer</p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>1.2K</h4>
+                        <span>Videos Watched</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>450</h4>
+                        <span>Songs Liked</span>
+                    </div>
+                </div>
+                <button class="close-profile-btn" onclick="showView(currentMode)">Back to Stream</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM MUSIC PLAYER -->
+    <div class="bottom-player" id="bottom-player">
+        <div class="player-left" id="player-left-info"></div>
+        <div class="player-center">
+            <div class="player-controls">
+                <i class="fas fa-random control-btn"></i>
+                <i class="fas fa-step-backward control-btn" onclick="prevSong()"></i>
+                <div class="play-pause-btn" id="main-play-btn" onclick="togglePlayPause()">
+                    <i class="fas fa-play"></i>
+                </div>
+                <i class="fas fa-step-forward control-btn" onclick="nextSong()"></i>
+                <i class="fas fa-redo control-btn"></i>
+            </div>
+            <div class="progress-container">
+                <span id="curr-time">0:00</span>
+                <div class="progress-bar" id="music-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <span id="total-time">3:45</span>
+            </div>
+        </div>
+        <div class="player-right">
+            <i class="fas fa-list control-btn"></i>
+            <i class="fas fa-desktop control-btn"></i>
+            <i class="fas fa-volume-up control-btn"></i>
+            <div class="progress-bar" style="width: 80px;"><div class="progress-fill" style="width: 70%;"></div></div>
+        </div>
+    </div>
+
+    <!-- VIDEO PLAYER OVERLAY -->
+    <div id="videoPlayerOverlay" class="video-overlay">
+        <div class="video-box">
+            <span class="close-btn" onclick="closeVideo()">&times;</span>
+            <div id="playerContainer"></div>
+            <div class="video-actions">
+                <div class="action-group">
+                    <button class="action-btn"><i class="fas fa-thumbs-up"></i> Like</button>
+                    <button class="action-btn"><i class="fas fa-thumbs-down"></i></button>
+                    <button class="action-btn"><i class="fas fa-share"></i> Share</button>
+                </div>
+                <div class="action-group">
+                    <button class="action-btn"><i class="fas fa-comment"></i> Comment</button>
+                    <button class="sub-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to your JS file -->
+    <script src="script.js"></script>
+</body>
+</html>
